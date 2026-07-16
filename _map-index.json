@@ -1,0 +1,186 @@
+﻿[
+    {
+        "id":  "fe84c89e-c7d6-4776-97f3-75c8be1fd961",
+        "commonName":  "Blue Spotted Salamander",
+        "scientificName":  "Ambystoma laterale",
+        "group":  "Small Mole Salamanders",
+        "inMap":  "blue-spotted-salamander-in.html",
+        "usMap":  "ambystoma-laterale-us.html"
+    },
+    {
+        "id":  "f09df444-f264-44ee-b64a-88307a3dbd42",
+        "commonName":  "Cave Salamander",
+        "scientificName":  "Eurycea lucifuga",
+        "group":  "Cave and Longtail Salamanders",
+        "inMap":  "cave-salamander-in.html",
+        "usMap":  "eurycea-lucifuga-us.html"
+    },
+    {
+        "id":  "2434b994-611f-492e-82f5-182f17c48237",
+        "commonName":  "Four-toed Salamander",
+        "scientificName":  "Hemidactylium scutatum",
+        "group":  "Four-toed Salamander",
+        "inMap":  "four-toed-salamander-in.html",
+        "usMap":  "hemidactylium-scutatum-us.html"
+    },
+    {
+        "id":  "e19fef35-81da-4b24-aa15-cb4dc90027af",
+        "commonName":  "Green Salamander",
+        "scientificName":  "Aneides aeneus",
+        "group":  "Green Salamanders",
+        "inMap":  "green-salamander-in.html",
+        "usMap":  "aneides-aeneus-us.html"
+    },
+    {
+        "id":  "11a35e22-f5d1-4b8c-9392-b5f0ac12efe5",
+        "commonName":  "Hellbender",
+        "scientificName":  "Cryptobranchus alleganiensis",
+        "group":  "Giant Aquatic Salamanders",
+        "inMap":  "hellbender-in.html",
+        "usMap":  "cryptobranchus-alleganiensis-us.html"
+    },
+    {
+        "id":  "b2fbb8d4-ced0-42e9-b43c-590956c3c070",
+        "commonName":  "Jefferson Salamander",
+        "scientificName":  "Ambystoma jeffersonianum",
+        "group":  "Small Mole Salamanders",
+        "inMap":  "jefferson-salamander-in.html",
+        "usMap":  "ambystoma-jeffersonianum-us.html"
+    },
+    {
+        "id":  "b1404374-41bb-4054-9171-04da8413fdb9",
+        "commonName":  "Longtail Salamander",
+        "scientificName":  "Eurycea longicauda",
+        "group":  "Cave and Longtail Salamanders",
+        "inMap":  "longtail-salamander-in.html",
+        "usMap":  "eurycea-longicauda-us.html"
+    },
+    {
+        "id":  "45ad97f2-a810-4c7c-bf18-06bd1a123311",
+        "commonName":  "Marbled Salamander",
+        "scientificName":  "Ambystoma opacum",
+        "group":  "Marbled Salamander",
+        "inMap":  "marbled-salamander-in.html",
+        "usMap":  "ambystoma-opacum-us.html"
+    },
+    {
+        "id":  "29383eb7-4260-4015-b0f2-834d3d892d42",
+        "commonName":  "Mole Salamander",
+        "scientificName":  "Ambystoma talpoideum",
+        "group":  "Mole Salamander",
+        "inMap":  "mole-salamander-in.html",
+        "usMap":  "ambystoma-talpoideum-us.html"
+    },
+    {
+        "id":  "caf5b4e2-8257-4ca0-9a32-037035f7c5d1",
+        "commonName":  "Mudpuppy",
+        "scientificName":  "Necturus maculosus",
+        "group":  "Giant Aquatic Salamanders",
+        "inMap":  "mudpuppy-in.html",
+        "usMap":  "necturus-maculosus-us.html"
+    },
+    {
+        "id":  "82f206d5-19c6-499a-8da1-4c1488063cb0",
+        "commonName":  "Northern Dusky Salamander",
+        "scientificName":  "Desmognathus fuscus",
+        "group":  "Dusky Salamanders",
+        "inMap":  "northern-dusky-salamander-in.html",
+        "usMap":  "desmognathus-fuscus-us.html"
+    },
+    {
+        "id":  "b7153602-d48a-449f-96ba-a57b752a700f",
+        "commonName":  "Northern Red Salamander",
+        "scientificName":  "Pseudotriton ruber",
+        "group":  "Red Salamander",
+        "inMap":  "northern-red-salamander-in.html",
+        "usMap":  "pseudotriton-ruber-us.html"
+    },
+    {
+        "id":  "b23be735-ac30-4143-bda6-1210d5f09831",
+        "commonName":  "Northern Slimy Salamander",
+        "scientificName":  "Plethodon glutinosus",
+        "group":  "Slimy Salamanders",
+        "inMap":  "northern-slimy-salamander-in.html",
+        "usMap":  "plethodon-glutinosus-us.html"
+    },
+    {
+        "id":  "0b71cef5-f2bb-45ad-b877-01835fd33e8f",
+        "commonName":  "Ravine Salamander",
+        "scientificName":  "Plethodon richmondi",
+        "group":  "Redback Salamanders",
+        "inMap":  "ravine-salamander-in.html",
+        "usMap":  "plethodon-richmondi-us.html"
+    },
+    {
+        "id":  "28307028-29c7-408d-ae6f-6dac21c47741",
+        "commonName":  "Red-spotted Newt",
+        "scientificName":  "Notophthalmus viridescens",
+        "group":  "Newts",
+        "inMap":  "red-spotted-newt-in.html",
+        "usMap":  "notophthalmus-viridescens-us.html"
+    },
+    {
+        "id":  "06b6fdbb-3dd7-4df5-a31c-93bf35f72928",
+        "commonName":  "Redback Salamander",
+        "scientificName":  "Plethodon cinereus",
+        "group":  "Redback Salamanders",
+        "inMap":  "redback-salamander-in.html",
+        "usMap":  "plethodon-cinereus-us.html"
+    },
+    {
+        "id":  "a424a173-5e2d-4dae-b865-bbe7bcba5289",
+        "commonName":  "Smallmouth Salamander",
+        "scientificName":  "Ambystoma texanum",
+        "group":  "Small Mole Salamanders",
+        "inMap":  "smallmouth-salamander-in.html",
+        "usMap":  "ambystoma-texanum-us.html"
+    },
+    {
+        "id":  "2450ccca-d2be-4d39-890f-a139b1414c7e",
+        "commonName":  "Southern Two-lined Salamander",
+        "scientificName":  "Eurycea cirrigera",
+        "group":  "Two-lined Salamanders",
+        "inMap":  "southern-two-lined-salamander-in.html",
+        "usMap":  "eurycea-cirrigera-us.html"
+    },
+    {
+        "id":  "708c0498-f68c-4b3d-b314-fa040ea634d3",
+        "commonName":  "Spotted Salamander",
+        "scientificName":  "Ambystoma maculatum",
+        "group":  "Spotted Salamander",
+        "inMap":  "spotted-salamander-in.html",
+        "usMap":  "ambystoma-maculatum-us.html"
+    },
+    {
+        "id":  "23e1bbcf-87df-4137-ba2d-e0517f0f2070",
+        "commonName":  "Streamside Salamander",
+        "scientificName":  "Ambystoma barbouri",
+        "group":  "Small Mole Salamanders",
+        "inMap":  "streamside-salamander-in.html",
+        "usMap":  "ambystoma-barbouri-us.html"
+    },
+    {
+        "id":  "b4c4d522-002c-48a1-983f-51978c6a727a",
+        "commonName":  "Tiger Salamander",
+        "scientificName":  "Ambystoma tigrinum",
+        "group":  "Tiger Salamanders",
+        "inMap":  "tiger-salamander-in.html",
+        "usMap":  "ambystoma-tigrinum-us.html"
+    },
+    {
+        "id":  "d65a32ba-9549-4177-a2a3-bcceee41b752",
+        "commonName":  "Western Lesser Siren",
+        "scientificName":  "Siren intermedia",
+        "group":  "Giant Aquatic Salamanders",
+        "inMap":  "western-lesser-siren-in.html",
+        "usMap":  "siren-intermedia-us.html"
+    },
+    {
+        "id":  "bd70cdfa-1ce0-4a91-b6ab-d240c0bc793d",
+        "commonName":  "Zigzag Salamander",
+        "scientificName":  "Plethodon dorsalis",
+        "group":  "Redback Salamanders",
+        "inMap":  "zigzag-salamander-in.html",
+        "usMap":  "plethodon-dorsalis-us.html"
+    }
+]

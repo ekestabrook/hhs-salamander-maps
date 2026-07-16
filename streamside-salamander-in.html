@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Streamside Salamander Indiana Range Map</title>
+<style>
+  :root {
+    --card-bg: #ffffff;
+    --card-border: #d8ddd7;
+    --map-bg: #ffffff;
+    --state-fill: #efefee;
+    --state-border: #aeb8b0;
+    --text: #26322a;
+    --muted: #5f6a63;
+    --range: #3CA24E;
+    --range-stroke: #2A7A38;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+  }
+
+  .range-card {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 14px 14px 12px;
+  }
+
+  .county-label {
+    min-height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+  }
+
+  .county-label.empty {
+    color: transparent;
+    user-select: none;
+  }
+
+  .map-wrap {
+    width: 100%;
+    background: var(--map-bg);
+    border: 1px solid #dfe4df;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    background: var(--range);
+    flex: 0 0 26px;
+  }
+
+  .note {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .divider {
+    height: 1px;
+    background: #e2e6e1;
+    margin: 12px 0 10px;
+  }
+
+  .meta {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  .meta + .meta { margin-top: 4px; }
+  .meta strong { font-weight: 600; }
+
+  @media (max-width: 480px) {
+    .range-card {
+      padding: 12px;
+      border-radius: 10px;
+    }
+    .county-label { font-size: 15px; min-height: 22px; }
+    .legend { font-size: 15px; }
+    .note, .meta { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+  <div class="range-card" role="group" aria-label="Streamside Salamander approximate distribution in Indiana">
+    <div id="countyLabel" class="county-label empty" aria-live="polite">County name</div>
+    <div class="map-wrap">
+      <svg id="rangeMap" viewBox="0 0 420 650" role="img" aria-labelledby="mapTitle mapDesc">
+        <title id="mapTitle">Approximate documented distribution of the Streamside Salamander in Indiana</title>
+        <desc id="mapDesc">A map of Indiana with county boundaries shown for geographic reference and the approximate documented range of the Streamside Salamander shaded dark green.</desc>
+      </svg>
+    </div>
+
+    <div class="legend">
+      <span class="swatch" aria-hidden="true"></span>
+      <span>Approximate documented range</span>
+    </div>
+
+    <p class="note">Range boundaries are approximate and may not include every isolated or newly documented occurrence.</p>
+
+    <div class="divider"></div>
+
+    <div class="meta"><strong>Range data:</strong> Center for North American Herpetology (CNAH) and Travis W. Taggart &middot; 2025</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script>
+    const width = 420;
+    const height = 650;
+    const svg = d3.select('#rangeMap');
+    const countyLabel = document.getElementById('countyLabel');
+    const rangeGeo = {"type":"MultiPolygon","coordinates":[[[[-85.8882,36.228],[-85.9963,36.0562],[-86.1032,36.1052],[-86.1821,36.0859],[-86.1769,35.9918],[-86.1193,35.9333],[-86.137,35.8203],[-86.16,35.7164],[-86.2257,35.6345],[-86.221,35.5845],[-86.2872,35.5433],[-86.3004,35.4275],[-86.4041,35.3865],[-86.5307,35.3844],[-86.7731,35.474],[-86.8517,35.5428],[-86.9159,35.6533],[-86.8815,35.7155],[-86.8377,35.7516],[-86.702,35.7619],[-86.7401,35.8415],[-86.8582,35.9081],[-86.7833,36.0774],[-86.9425,36.1871],[-86.8253,36.3885],[-86.3122,36.5822],[-86.2415,36.5833],[-86.1774,36.5494],[-86.0985,36.3874],[-85.9565,36.3163],[-85.8882,36.228]]],[[[-82.4029,38.2444],[-82.4526,38.1265],[-82.6053,38.0883],[-82.6442,38.0126],[-82.8595,38.038],[-82.9784,38.1259],[-82.9196,38.24],[-82.9226,38.3289],[-82.774,38.3943],[-82.6975,38.4776],[-82.6994,38.5146],[-82.8382,38.5769],[-82.8655,38.6323],[-82.816,38.7713],[-82.8595,38.9365],[-82.7277,39.0335],[-82.6453,39.0593],[-82.4463,38.8906],[-82.4161,38.7988],[-82.4832,38.6986],[-82.4967,38.558],[-82.3986,38.4036],[-82.4029,38.2444]]],[[[-88.5211,37.1536],[-88.6187,37.2571],[-88.7259,37.2482],[-88.7434,37.2959],[-88.7053,37.3785],[-88.4634,37.4672],[-88.3654,37.4038],[-88.3214,37.4083],[-88.2464,37.3173],[-88.2679,37.2017],[-88.384,37.2087],[-88.4433,37.1944],[-88.4779,37.1474],[-88.5211,37.1536]]],[[[-84.8097,37.0493],[-84.8689,37.0409],[-84.9112,36.9716],[-85.1451,36.8953],[-85.1938,36.7921],[-85.2758,36.7938],[-85.3239,36.7472],[-85.4373,36.7347],[-85.5878,36.6614],[-85.6562,36.6932],[-85.6699,36.8113],[-85.788,36.8993],[-85.809,37.082],[-85.7667,37.24],[-85.9284,37.2777],[-86.0602,37.4115],[-86.22,37.4678],[-86.3161,37.5623],[-86.6147,37.6771],[-86.6158,37.7111],[-86.5773,37.7217],[-86.5823,37.8068],[-86.772,37.9063],[-86.8254,38.0049],[-86.8268,38.0834],[-86.8939,38.1418],[-86.8629,38.2658],[-86.9464,38.3738],[-86.938,38.5057],[-86.9674,38.5677],[-86.8052,38.7512],[-86.6273,38.827],[-86.52,38.8334],[-86.2915,38.9499],[-86.0853,38.8733],[-86.0806,38.9056],[-86.0186,38.9194],[-85.857,39.0425],[-85.8002,39.1495],[-85.6981,39.1742],[-85.6039,39.3251],[-85.4506,39.3541],[-85.3187,39.4646],[-85.275,39.6958],[-85.1983,39.7518],[-85.0668,39.749],[-84.9087,39.8289],[-84.8643,39.7108],[-84.7264,39.7334],[-84.585,39.8273],[-84.5533,39.8961],[-84.5033,39.9108],[-84.4603,39.8858],[-84.3614,39.939],[-84.3431,40.0421],[-84.1233,40.0463],[-84.0682,40.0009],[-83.8923,39.96],[-83.876,39.6962],[-83.8076,39.6562],[-83.8255,39.571],[-83.7364,39.4804],[-83.7337,39.4344],[-83.772,39.4038],[-83.6841,39.3585],[-83.5848,39.3659],[-83.5463,39.402],[-83.3687,39.3956],[-83.3439,39.3697],[-83.3372,39.3133],[-83.3965,39.2688],[-83.3741,39.2367],[-83.4242,39.1387],[-83.2895,38.9898],[-83.3554,38.7451],[-83.3353,38.6922],[-83.361,38.5458],[-83.202,38.3653],[-83.2011,38.2167],[-83.2257,38.1394],[-83.2667,38.1214],[-83.3516,37.9733],[-83.4146,37.9444],[-83.4557,37.8597],[-83.5404,37.8333],[-83.6026,37.8571],[-83.7,37.7738],[-83.8323,37.7633],[-83.9109,37.6674],[-84.0755,37.5782],[-84.0843,37.3641],[-84.0375,37.3492],[-83.9339,37.3836],[-83.9012,37.3568],[-83.991,37.1897],[-83.9775,37.1189],[-83.915,37.0789],[-83.9781,36.9997],[-84.183,36.959],[-84.2822,37.0067],[-84.5537,37.0226],[-84.5893,36.9815],[-84.7441,36.957],[-84.8097,37.0493]]]]};
+
+    function setCountyLabel(name) {
+      if (name) {
+        countyLabel.textContent = name + ' County';
+        countyLabel.classList.remove('empty');
+      } else {
+        countyLabel.textContent = 'County name';
+        countyLabel.classList.add('empty');
+      }
+    }
+
+    async function init() {
+      const [stateTopo, countyTopo] = await Promise.all([
+        d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json'),
+        d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json')
+      ]);
+
+      const states = topojson.feature(stateTopo, stateTopo.objects.states).features;
+      const indiana = states.find(f => String(f.id).padStart(2, '0') === '18');
+      if (!indiana) throw new Error('Indiana state geometry was not found.');
+
+      const allCounties = topojson.feature(countyTopo, countyTopo.objects.counties).features;
+      const indianaCounties = allCounties.filter(f => String(f.id).padStart(5, '0').startsWith('18'));
+
+      const projection = d3.geoConicConformal()
+        .parallels([37.5, 41.8])
+        .rotate([86.2, 0])
+        .center([0, 39.6]);
+
+      projection.fitExtent([[34, 26], [width - 34, height - 26]], indiana);
+      const path = d3.geoPath(projection);
+
+      const defs = svg.append('defs');
+      defs.append('clipPath')
+        .attr('id', 'indianaClip')
+        .append('path')
+        .datum(indiana)
+        .attr('d', path);
+
+      // Base state shape.
+      svg.append('path')
+        .datum(indiana)
+        .attr('d', path)
+        .attr('fill', '#efefee')
+        .attr('stroke', 'none');
+
+      // CNAH range polygon clipped to Indiana.
+      svg.append('path')
+        .datum(rangeGeo)
+        .attr('d', path)
+        .attr('clip-path', 'url(#indianaClip)')
+        .attr('fill', '#3CA24E')
+        .attr('fill-opacity', 0.82)
+        .attr('stroke', '#2A7A38')
+        .attr('stroke-width', 0.8)
+        .attr('stroke-opacity', 0.4)
+        .attr('pointer-events', 'none');
+
+      // County boundaries on top for geographic reference.
+      svg.append('g')
+        .attr('clip-path', 'url(#indianaClip)')
+        .selectAll('path')
+        .data(indianaCounties)
+        .join('path')
+        .attr('d', path)
+        .attr('fill', 'none')
+        .attr('stroke', '#ffffff')
+        .attr('stroke-width', 0.9)
+        .attr('stroke-opacity', 0.9)
+        .attr('pointer-events', 'none');
+
+      // Crisp Indiana outline.
+      svg.append('path')
+        .datum(indiana)
+        .attr('d', path)
+        .attr('fill', 'none')
+        .attr('stroke', '#aeb8b0')
+        .attr('stroke-width', 1.7)
+        .attr('stroke-linejoin', 'round')
+        .attr('pointer-events', 'none');
+
+      // Hover/tap outline and county-name interaction.
+      const hoverOutline = svg.append('path')
+        .attr('fill', 'none')
+        .attr('stroke', '#26322a')
+        .attr('stroke-width', 1.6)
+        .attr('stroke-opacity', 0.55)
+        .attr('pointer-events', 'none')
+        .style('display', 'none');
+
+      svg.append('g')
+        .selectAll('path')
+        .data(indianaCounties)
+        .join('path')
+        .attr('d', path)
+        .attr('fill', 'transparent')
+        .attr('tabindex', 0)
+        .attr('role', 'button')
+        .attr('aria-label', d => (d.properties?.name || 'Indiana county') + ' County')
+        .style('cursor', 'pointer')
+        .on('mouseenter', function(event, d) {
+          setCountyLabel(d.properties?.name || '');
+          hoverOutline.datum(d).attr('d', path).style('display', null);
+        })
+        .on('mouseleave', function() {
+          setCountyLabel('');
+          hoverOutline.style('display', 'none');
+        })
+        .on('focus', function(event, d) {
+          setCountyLabel(d.properties?.name || '');
+          hoverOutline.datum(d).attr('d', path).style('display', null);
+        })
+        .on('blur', function() {
+          setCountyLabel('');
+          hoverOutline.style('display', 'none');
+        })
+        .on('click', function(event, d) {
+          setCountyLabel(d.properties?.name || '');
+          hoverOutline.datum(d).attr('d', path).style('display', null);
+        });
+    }
+
+    init().catch(err => {
+      console.error('Map failed to load', err);
+      countyLabel.textContent = 'Map could not load';
+      countyLabel.classList.remove('empty');
+      svg.append('text')
+        .attr('x', width / 2)
+        .attr('y', height / 2)
+        .attr('text-anchor', 'middle')
+        .attr('fill', '#5f6a63')
+        .attr('font-size', 15)
+        .text('Map could not load.');
+    });
+  </script>
+</body>
+</html>
